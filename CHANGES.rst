@@ -4,6 +4,7 @@ Version 0.3.0
 Released unreleased
 
 -   Replace syslog-ng and supervisord with container logs.
+-   Mount the postfix config read-only and work on a copy.
 
 Version 0.2.0
 -------------

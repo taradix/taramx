@@ -1,5 +1,12 @@
 #!/bin/bash
 
+# The repo config is mounted read-only: work on a container-local copy, so the
+# generated files (sni.map, myhostname in main.cf) never reach the repo.
+mkdir -p /opt/postfix/conf
+cp -a /opt/postfix/conf-source/. /opt/postfix/conf/
+# postfix warns about config files not owned by root
+chown -R root:root /opt/postfix/conf
+
 until dig +short github.com > /dev/null; do
   echo "Waiting for DNS..."
   sleep 1
@@ -39,10 +46,6 @@ if [[ -n "${SUBMISSION_USER}" ]] && [[ -n "${SUBMISSION_PASS}" ]]; then
   echo "${SUBMISSION_PASS}" | saslpasswd2 -p -c -u "${SERVER_HOSTNAME}" "${SUBMISSION_USER}"
   chown postfix /etc/sasldb2
 fi
-
-# Reset main.cf
-sed -i '/Overrides/q' /opt/postfix/conf/main.cf
-echo >> /opt/postfix/conf/main.cf
 
 # Append user overrides
 echo -e "\n# User Overrides" >> /opt/postfix/conf/main.cf
