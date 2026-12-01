@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # The repo config is mounted read-only: work on a container-local copy, so the
-# generated files (sni.map, myhostname in main.cf) never reach the repo.
+# generated files (extra.cf, myhostname in main.cf) never reach the repo.
 mkdir -p /opt/postfix/conf
 cp -a /opt/postfix/conf-source/. /opt/postfix/conf/
 # postfix warns about config files not owned by root
@@ -17,24 +17,6 @@ cat <<EOF > /etc/aliases
 null: /dev/null
 EOF
 newaliases;
-
-# Create SNI configuration
-if [[ "${SKIP_LETS_ENCRYPT}" =~ ^([yY][eE][sS]|[yY])+$ ]]; then
-  echo -n "" > /opt/postfix/conf/sni.map
-else
-  echo -n "" > /opt/postfix/conf/sni.map;
-  for cert_dir in /etc/letsencrypt/live/*/ ; do
-    if [[ ! -f ${cert_dir}domains ]] || [[ ! -f ${cert_dir}fullchain.pem ]] || [[ ! -f ${cert_dir}privkey.pem ]]; then
-      continue;
-    fi
-    IFS=" " read -r -a domains <<< "$(cat "${cert_dir}domains")"
-    for domain in "${domains[@]}"; do
-      echo -n "${domain} ${cert_dir}privkey.pem ${cert_dir}fullchain.pem" >> /opt/postfix/conf/sni.map;
-      echo "" >> /opt/postfix/conf/sni.map;
-    done
-  done
-fi
-postmap -F hash:/opt/postfix/conf/sni.map;
 
 if [[ -n "${RELAY_SOCKETMAP}" ]]; then
   sed -i '/relay_domains/d' /opt/postfix/conf/extra.cf
