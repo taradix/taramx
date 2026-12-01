@@ -1,11 +1,10 @@
-name: taramx
-include:
-  - path: ./taracert/compose.dev.yml
+# Development overrides on top of compose.test.yml: builds the images from
+# source. CI builds with it too.
+name: taramx-test
+
 services:
+  postfix:
+    build: postfix
+
   unbound:
-    healthcheck:
-      test: ["CMD-SHELL", "exit 0"]
-      start_period: 0s
-      interval: 1s
-      timeout: 1s
-      retries: 1
+    build: unbound

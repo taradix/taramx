@@ -3,7 +3,7 @@ include:
   - path: ./taracert/compose.yml
 services:
   postfix:
-    build: postfix
+    image: ghcr.io/taradix/taramx-postfix:${IMAGE_TAG:-dev}
     depends_on:
       certbot:
         condition: service_healthy
@@ -46,7 +46,7 @@ services:
     restart: always
 
   unbound:
-    build: unbound
+    image: ghcr.io/taradix/taramx-unbound:${IMAGE_TAG:-dev}
     volumes:
       - ./unbound/unbound.conf:/etc/unbound/unbound.conf:ro,Z
     networks:

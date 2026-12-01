@@ -1,5 +1,6 @@
-ARG DEBIAN_RELEASE=trixie
-FROM debian:${DEBIAN_RELEASE}-slim
+FROM debian:trixie-slim
+# Links the ghcr package to the repository.
+LABEL org.opencontainers.image.source=https://github.com/taradix/taramx
 
 ARG DEBIAN_FRONTEND=noninteractive
 ENV LC_ALL C
