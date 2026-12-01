@@ -1,0 +1,13 @@
+# Test overrides of compose.yml, for the images under test (IMAGE_TAG): a
+# separate project, with a self-signed certificate.
+name: taramx-test
+include:
+  - path: ./taracert/compose.dev.yml
+services:
+  unbound:
+    healthcheck:
+      test: ["CMD-SHELL", "exit 0"]
+      start_period: 0s
+      interval: 1s
+      timeout: 1s
+      retries: 1
