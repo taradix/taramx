@@ -6,6 +6,7 @@ Released unreleased
 -   Replace syslog-ng and supervisord with container logs.
 -   Mount the postfix config read-only and work on a copy.
 -   Remove dead code from postfix.
+-   Enforce MTA-STS on outbound mail with postfix-tlspol.
 
 Version 0.2.0
 -------------

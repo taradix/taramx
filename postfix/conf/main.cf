@@ -68,6 +68,9 @@ tls_ssl_options = NO_COMPRESSION, NO_RENEGOTIATION
 # Outbound TLS
 smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt
 smtp_tls_security_level = dane
+# MTA-STS and DANE policies from postfix-tlspol.
+# If postfix-tlspol is down, the lookup fails and mail is deferred, never sent without TLS.
+smtp_tls_policy_maps = socketmap:inet:taramx-postfix-tlspol:8642:QUERY
 smtp_dns_support_level = dnssec
 
 # Logging to stdout via postlogd, so docker logs has it
