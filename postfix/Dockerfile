@@ -24,25 +24,16 @@ RUN groupadd -g 102 postfix \
 	postfix-pcre \
 	sasl2-bin \
 	sudo \
-	supervisor \
-	syslog-ng \
-	syslog-ng-core \
 	tzdata \
 	&& rm -rf /var/lib/apt/lists/* \
 	&& touch /etc/default/locale \
   && printf '#!/bin/bash\n/usr/sbin/postconf -c /opt/postfix/conf "$@"' > /usr/local/sbin/postconf \
   && chmod +x /usr/local/sbin/postconf
 
-COPY supervisord.conf \
-  /etc/supervisor/
-COPY syslog-ng.conf \
-  /etc/syslog-ng/
 COPY conf/smtpd.conf \
   /etc/sasl2/
 COPY postfix.sh \
   /opt/
-COPY stop-supervisor.sh \
-  /usr/local/sbin/
 
 RUN rm -rf /tmp/* /var/tmp/*
 
@@ -55,4 +46,4 @@ HEALTHCHECK \
 COPY docker-entrypoint.sh /
 ENTRYPOINT ["/docker-entrypoint.sh"]
 
-CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/supervisord.conf"]
+CMD ["/opt/postfix.sh"]
