@@ -1,3 +1,10 @@
+Version 0.3.0
+-------------
+
+Released unreleased
+
+-   Replace syslog-ng and supervisord with container logs.
+
 Version 0.2.0
 -------------
 

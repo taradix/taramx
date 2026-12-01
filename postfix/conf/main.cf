@@ -78,6 +78,9 @@ smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt
 smtp_tls_security_level = dane
 smtp_dns_support_level = dnssec
 
+# Logging to stdout via postlogd, so docker logs has it
+maillog_file = /dev/stdout
+
 # TLS logging
 smtp_tls_loglevel = 1
 smtpd_tls_loglevel = 1

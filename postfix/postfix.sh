@@ -1,7 +1,5 @@
 #!/bin/bash
 
-trap "postfix stop" EXIT
-
 until dig +short github.com > /dev/null; do
   echo "Waiting for DNS..."
   sleep 1
@@ -87,7 +85,6 @@ postconf -c /opt/postfix/conf > /dev/null
 if [[ $? != 0 ]]; then
   echo "Postfix configuration error, refusing to start."
   exit 1
-else
-  postfix -c /opt/postfix/conf start
-  sleep 126144000
 fi
+
+exec postfix -c /opt/postfix/conf start-fg
