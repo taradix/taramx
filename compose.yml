@@ -7,6 +7,8 @@ services:
     depends_on:
       certbot:
         condition: service_healthy
+      postfix-tlspol:
+        condition: service_healthy
       unbound:
         condition: service_healthy
     volumes:
@@ -33,6 +35,16 @@ services:
     dns:
       - ${IPV4_NETWORK:-172.22.2}.254
 
+  postfix-tlspol:
+    image: zuplu/postfix-tlspol:v1.14.5@sha256:120ac273bdb6ea9f9bb9796090bbc10f0c4c96c7a925a519cf906cd8794d438f
+    volumes:
+      - postfix-tlspol-vol-1:/data
+    networks:
+      default:
+        aliases:
+          - taramx-postfix-tlspol
+    restart: always
+
   unbound:
     build: unbound
     volumes:
@@ -58,3 +70,4 @@ networks:
 
 volumes:
   postfix-vol-1:
+  postfix-tlspol-vol-1:
