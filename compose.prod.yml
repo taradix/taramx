@@ -1,0 +1,23 @@
+# Production overrides of compose.yml: the project, its bridge, IPv6 and
+# postfix's fixed address. The server's .env enables them for every docker
+# compose command, make deploy included:
+#
+#   COMPOSE_FILE=compose.yml:compose.prod.yml
+name: taramx
+
+services:
+  postfix:
+    networks:
+      default:
+        ipv4_address: ${IPV4_NETWORK:-172.22.1}.253
+
+networks:
+  default:
+    enable_ipv6: true
+    driver_opts:
+      com.docker.network.bridge.name: br-taramx
+    # Replaces compose.yml's list, so the IPv4 subnet is repeated.
+    ipam:
+      config:
+        - subnet: ${IPV4_NETWORK:-172.22.1}.0/24
+        - subnet: ${IPV6_NETWORK:-fd00:taramx::}/64

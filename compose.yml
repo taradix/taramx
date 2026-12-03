@@ -1,9 +1,14 @@
-name: taramx
+# Safe anywhere: development and tests use this file alone, building the
+# images from source. Production adds its overrides with COMPOSE_FILE in
+# its .env.
+name: taramx-dev
+
 include:
   - path: ./taracert/compose.yml
 services:
   postfix:
     image: ghcr.io/taradix/taramx-postfix:${IMAGE_TAG:-dev}
+    build: postfix
     depends_on:
       certbot:
         condition: service_healthy
@@ -26,14 +31,13 @@ services:
       - '${SUBMISSION_PORT:-587}:587'
     networks:
       default:
-        ipv4_address: ${IPV4_NETWORK:-172.22.2}.253
         aliases:
           - taramx-postfix
     restart: always
     cap_add:
       - NET_BIND_SERVICE
     dns:
-      - ${IPV4_NETWORK:-172.22.2}.254
+      - ${IPV4_NETWORK:-172.22.1}.254
 
   postfix-tlspol:
     image: zuplu/postfix-tlspol:v1.16.0@sha256:d5c27c6581df47ad369c7bb1931e28b7ff59fc2c353595e21fcd26d32a587a55
@@ -47,11 +51,12 @@ services:
 
   unbound:
     image: ghcr.io/taradix/taramx-unbound:${IMAGE_TAG:-dev}
+    build: unbound
     volumes:
       - ./unbound/unbound.conf:/etc/unbound/unbound.conf:ro,Z
     networks:
       default:
-        ipv4_address: ${IPV4_NETWORK:-172.22.2}.254
+        ipv4_address: ${IPV4_NETWORK:-172.22.1}.254
         aliases:
           - taramx-unbound
     restart: always
@@ -59,14 +64,11 @@ services:
 networks:
   default:
     driver: bridge
-    enable_ipv6: true
-    driver_opts:
-      com.docker.network.bridge.name: br-taramx
+    # unbound only answers 172.16.0.0/12, and postfix needs its fixed address.
     ipam:
       driver: default
       config:
-        - subnet: ${IPV4_NETWORK:-172.22.2}.0/24
-        - subnet: ${IPV6_NETWORK:-fd00:taramx::}/64
+        - subnet: ${IPV4_NETWORK:-172.22.1}.0/24
 
 volumes:
   postfix-vol-1:
