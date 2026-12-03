@@ -9,7 +9,7 @@ services:
   postfix:
     networks:
       default:
-        ipv4_address: ${IPV4_NETWORK:-172.22.2}.253
+        ipv4_address: ${IPV4_NETWORK:-172.22.1}.253
 
 networks:
   default:
@@ -19,5 +19,5 @@ networks:
     # Replaces compose.yml's list, so the IPv4 subnet is repeated.
     ipam:
       config:
-        - subnet: ${IPV4_NETWORK:-172.22.2}.0/24
+        - subnet: ${IPV4_NETWORK:-172.22.1}.0/24
         - subnet: ${IPV6_NETWORK:-fd00:taramx::}/64
