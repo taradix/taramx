@@ -43,13 +43,20 @@ Setup
 
    .. code-block:: text
 
-       > docker compose run -it --rm -p 80 certbot certbot certonly -v --standalone --non-interactive --agree-tos --deploy-hook /deploy-hook.sh -d mx.taram.ca
+       > docker compose run -it --rm -p 80:80 certbot certbot certonly -v --standalone --non-interactive --agree-tos --deploy-hook /deploy-hook.sh -d mx.taram.ca
 
 3. Deploy services:
 
    .. code-block:: text
 
        > make deploy
+
+The certbot service then renews the certificate on its own, on port 80
+(``CERT_AUTHENTICATOR=standalone``). To check that renewal works:
+
+.. code-block:: text
+
+    > docker compose exec certbot certbot renew --standalone --dry-run
 
 Connectivity
 ------------
