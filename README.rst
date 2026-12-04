@@ -51,8 +51,9 @@ Setup
 
        > make deploy
 
-The certbot service then renews the certificate on its own, on port 80
-(``CERT_AUTHENTICATOR=standalone``). To check that renewal works:
+The certbot service then renews the certificate on its own, answering
+Let's Encrypt on port 80, which ``compose.prod.yml`` publishes. To check
+that renewal works:
 
 .. code-block:: text
 
