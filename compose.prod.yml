@@ -1,11 +1,15 @@
-# Production overrides of compose.yml: the project, its bridge, IPv6 and
-# postfix's fixed address. The server's .env enables them for every docker
-# compose command, make deploy included:
+# Production overrides of compose.yml: the project, its bridge, IPv6,
+# postfix's fixed address and certbot's port for renewals. The server's .env
+# enables them for every docker compose command, make deploy included:
 #
 #   COMPOSE_FILE=compose.yml:compose.prod.yml
 name: taramx
 
 services:
+  certbot:
+    ports:
+      - '80:80'
+
   postfix:
     networks:
       default:
