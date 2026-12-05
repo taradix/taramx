@@ -28,6 +28,8 @@ Services
 - **postfix** — Relay MTA (no virtual domains, no content filtering)
 - **certbot** — Let's Encrypt TLS certificate management
 - **unbound** — Local DNSSEC-validating DNS resolver
+- **gatus** — Pages on Telegram when taramonit can't alert, from outside
+  its server (production only)
 
 Setup
 -----

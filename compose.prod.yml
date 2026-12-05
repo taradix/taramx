@@ -1,6 +1,7 @@
 # Production overrides of compose.yml: the project, its bridge, IPv6,
-# postfix's fixed address and certbot's port for renewals. The server's .env
-# enables them for every docker compose command, make deploy included:
+# postfix's fixed address, certbot's port for renewals, and gatus. The
+# server's .env enables them for every docker compose command, make deploy
+# included:
 #
 #   COMPOSE_FILE=compose.yml:compose.prod.yml
 name: taramx
@@ -9,6 +10,16 @@ services:
   certbot:
     ports:
       - '80:80'
+
+  # Production only: it watches production taramonit, and pages.
+  gatus:
+    image: ghcr.io/twin/gatus:v5.38.0@sha256:085ed63da963728965d00a3c78aa6167e3bf135218485b893201758e079e8415
+    volumes:
+      - ./gatus/config.yaml:/config/config.yaml:ro,z
+    environment:
+      - GATUS_TELEGRAM_TOKEN=${GATUS_TELEGRAM_TOKEN:?}
+      - GATUS_TELEGRAM_CHAT_ID=${GATUS_TELEGRAM_CHAT_ID:?}
+    restart: always
 
   postfix:
     networks:
