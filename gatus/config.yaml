@@ -3,8 +3,8 @@
 # about anything, and this does instead.
 alerting:
   telegram:
-    token: "${GATUS_TELEGRAM_TOKEN}"
-    id: "${GATUS_TELEGRAM_CHAT_ID}"
+    token: "${TELEGRAM_BOT_TOKEN}"
+    id: "${TELEGRAM_CHAT_ID}"
     default-alert:
       failure-threshold: 5
       success-threshold: 2

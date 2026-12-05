@@ -17,8 +17,8 @@ services:
     volumes:
       - ./gatus/config.yaml:/config/config.yaml:ro,z
     environment:
-      - GATUS_TELEGRAM_TOKEN=${GATUS_TELEGRAM_TOKEN:?}
-      - GATUS_TELEGRAM_CHAT_ID=${GATUS_TELEGRAM_CHAT_ID:?}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:?}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:?}
     restart: always
 
   postfix:
