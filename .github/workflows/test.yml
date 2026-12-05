@@ -55,14 +55,6 @@ jobs:
         working-directory: backend
         run: make test
 
-      # Temporary, to diagnose postfix not starting in CI.
-      - name: Show the services on failure
-        if: failure()
-        run: |
-          docker ps -a --format '{{.Names}} {{.Status}}'
-          docker inspect taramx-dev-unbound-1 --format '{{json .State.Health}}' | jq -r '.Log[] | .Output' | tail -20
-          cat .xprocess/postfix/xprocess.log | tail -30
-
       - name: Push images
         if: github.event_name == 'push'
         uses: taradix/.github/actions/push-images@9724bc9d04b8a11088c35730ea407fe5d7b2f630 # v2

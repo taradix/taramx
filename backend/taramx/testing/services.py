@@ -15,6 +15,9 @@ def env_vars():
         "CERT_SELF_SIGNED": "1",
         "RELAY_SOCKETMAP": "127.0.0.1:10028",
         "RELAY_HOST": "127.0.0.1",
+        # Production's unbound config, forwarding to public resolvers, since
+        # resolving from the root servers fails intermittently from CI.
+        "UNBOUND_CONF": "unbound.test.conf",
         # A subnet and host ports of their own, so the tests don't clash with
         # a local stack.
         "IPV4_NETWORK": "172.31.250",
