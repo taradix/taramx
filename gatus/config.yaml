@@ -1,0 +1,22 @@
+# Watches taramonit from outside its server. taramonit's Watchdog alert is
+# always firing, so when Alertmanager doesn't list it, taramonit can't alert
+# about anything, and this does instead.
+alerting:
+  telegram:
+    token: "${TELEGRAM_BOT_TOKEN}"
+    id: "${TELEGRAM_CHAT_ID}"
+    default-alert:
+      failure-threshold: 5
+      success-threshold: 2
+      send-on-resolved: true
+
+endpoints:
+  - name: taramonit alerting
+    url: 'https://status.taram.ca/alertmanager/api/v2/alerts?active=true&silenced=false&filter=alertname%3D%22Watchdog%22'
+    interval: 1m
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY][0].labels.alertname == Watchdog"
+    alerts:
+      - type: telegram
+        description: "taramonit can't alert: its Watchdog is missing from Alertmanager."
