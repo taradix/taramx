@@ -12,7 +12,7 @@ alerting:
 
 endpoints:
   - name: taramonit alerting
-    url: 'https://status.taram.ca/alertmanager/api/v2/alerts?active=true&silenced=false&filter=alertname%3D%22Watchdog%22'
+    url: https://status.taram.ca/watchdog
     interval: 1m
     conditions:
       - "[STATUS] == 200"
