@@ -24,6 +24,16 @@ def test_postfix_submission_starttls(postfix_service):
     assert code == 220
 
 
+def test_postfix_refuses_external_relay(postfix_service):
+    """The postfix service should refuse to relay mail from an unauthenticated client to an external domain."""
+    with smtplib.SMTP(postfix_service.ip, 25, timeout=10) as smtp:
+        smtp.ehlo()
+        smtp.mail("sender@example.com")
+        code, _ = smtp.rcpt("victim@example.net")
+
+    assert code >= 400
+
+
 def test_postfix_resolves_through_unbound(postfix_service):
     """The postfix service should resolve names through unbound, which answers localhost itself."""
     result = docker.exec_(postfix_service.name).with_command("dig", "+short", "+time=5", "localhost").execute()
