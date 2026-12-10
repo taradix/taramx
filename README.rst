@@ -1,8 +1,9 @@
 TaraMX
 ======
 
-.. image:: https://github.com/taradix/taramx/workflows/test/badge.svg
-       :target: https://github.com/taradix/taramx/actions
+.. image:: https://github.com/taradix/taramx/actions/workflows/test.yml/badge.svg
+   :target: https://github.com/taradix/taramx/actions/workflows/test.yml
+   :alt: Test
 
 Public SMTP gateway.
 
@@ -34,24 +35,20 @@ Services
 Setup
 -----
 
-1. Configure environment variables:
+Copy ``.env.example`` to ``.env`` and fill in the values:
 
-   .. code-block:: text
+.. code-block:: text
 
-       > cp .env.example .env
-       > vi .env
+    cp .env.example .env
 
-2. Obtain initial TLS certificate:
+Issue the first certificate, as described in `taracert
+<https://github.com/taradix/taracert#first-certificate>`_.
 
-   .. code-block:: text
+Deploy:
 
-       > docker compose run -it --rm -p 80:80 certbot certbot certonly -v --standalone --non-interactive --agree-tos --deploy-hook /deploy-hook.sh -d mx.taram.ca
+.. code-block:: text
 
-3. Deploy services:
-
-   .. code-block:: text
-
-       > make deploy
+    make deploy
 
 The certbot service then renews the certificate on its own, answering
 Let's Encrypt on port 80, which ``compose.prod.yml`` publishes. To check
@@ -59,7 +56,7 @@ that renewal works:
 
 .. code-block:: text
 
-    > docker compose exec certbot certbot renew --standalone --dry-run
+    docker compose exec certbot certbot renew --standalone --dry-run
 
 Connectivity
 ------------
