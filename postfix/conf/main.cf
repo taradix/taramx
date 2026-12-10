@@ -21,7 +21,7 @@ alias_database = hash:/etc/aliases
 # Network & Relay
 ###############
 relayhost =
-mynetworks_style = subnet
+mynetworks = 127.0.0.0/8, [::1]/128
 mydestination = localhost.localdomain, localhost
 
 # Relay transport — set via RELAY_HOST env var in postfix.sh
