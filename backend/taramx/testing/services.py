@@ -13,6 +13,7 @@ def env_vars():
     return {
         "SERVER_HOSTNAME": "test.local",
         "CERT_SELF_SIGNED": "1",
+        "CERT_RELOAD_INTERVAL": "1",
         "RELAY_SOCKETMAP": "127.0.0.1:10028",
         "RELAY_HOST": "127.0.0.1",
         # Production's unbound config, forwarding to public resolvers, since
@@ -52,6 +53,14 @@ def compose_server(env_file, process, request):
         pull=PullPolicy.MISSING if image_tag else None,
         process=process,
     )
+
+
+@pytest.fixture(scope="session")
+def certbot_service(compose_server):
+    """Certbot service fixture, with a self-signed dev cert."""
+    server = compose_server("Ready")
+    with server.run("certbot") as service:
+        yield service
 
 
 @pytest.fixture(scope="session")

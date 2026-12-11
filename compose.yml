@@ -26,6 +26,8 @@ services:
       - RELAY_HOST=${RELAY_HOST}
       - SUBMISSION_USER=${SUBMISSION_USER:-}
       - SUBMISSION_PASS=${SUBMISSION_PASS:-}
+      - CERT_RELOAD_INTERVAL=${CERT_RELOAD_INTERVAL:-300}
+      - CERT_RELOAD_FILE=${CERT_RELOAD_FILE:-/etc/letsencrypt/live/fullchain.pem}
     ports:
       - '${SMTP_PORT:-25}:25'
       - '${SUBMISSION_PORT:-587}:587'
