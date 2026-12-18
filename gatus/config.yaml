@@ -1,5 +1,5 @@
-# Watches taramonit from outside its server. taramonit's Watchdog alert is
-# always firing, so when Alertmanager doesn't list it, taramonit can't alert
+# Watches tarapulse from outside its server. tarapulse's Watchdog alert is
+# always firing, so when Alertmanager doesn't list it, tarapulse can't alert
 # about anything, and this does instead.
 alerting:
   telegram:
@@ -11,7 +11,7 @@ alerting:
       send-on-resolved: true
 
 endpoints:
-  - name: taramonit alerting
+  - name: tarapulse alerting
     url: https://status.taram.ca/watchdog
     interval: 1m
     conditions:
@@ -19,4 +19,4 @@ endpoints:
       - "[BODY][0].labels.alertname == Watchdog"
     alerts:
       - type: telegram
-        description: "taramonit can't alert: its Watchdog is missing from Alertmanager."
+        description: "tarapulse can't alert: its Watchdog is missing from Alertmanager."
