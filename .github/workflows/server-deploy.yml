@@ -10,5 +10,5 @@ jobs:
   server-deploy:
     uses: taradix/.github/.github/workflows/server-deploy.yml@5ed121c5e156f1236979b95da5c325bda84d14cf # v4
     with:
-      environment: mx
+      environment: morbo
     secrets: inherit
