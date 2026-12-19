@@ -41,8 +41,14 @@ Copy ``.env.example`` to ``.env`` and fill in the values:
 
     cp .env.example .env
 
-Issue the first certificate, as described in `taracert
-<https://github.com/taradix/taracert#first-certificate>`_.
+Issue the first certificate through `taramux
+<https://github.com/taradix/taramux>`_, which owns port 80 on the host and
+forwards ``mx.taram.ca``'s challenge to certbot, so deploy taramux first:
+
+.. code-block:: text
+
+    docker compose run --rm --use-aliases certbot certbot certonly --standalone \
+        --non-interactive --agree-tos --deploy-hook /deploy-hook.sh -d mx.taram.ca
 
 Deploy:
 
@@ -50,9 +56,8 @@ Deploy:
 
     make deploy
 
-The certbot service then renews the certificate on its own, answering
-Let's Encrypt on port 80, which ``compose.prod.yml`` publishes. To check
-that renewal works:
+The certbot service then renews the certificate on its own, through taramux.
+To check that renewal works:
 
 .. code-block:: text
 
