@@ -85,9 +85,3 @@ Ensure the following DNS records are configured:
 - **AAAA record**: ``mx.taram.ca AAAA <IPv6>``
 - **PTR records**: Reverse DNS for both IPv4 and IPv6 addresses
 - **SPF record**: ``v=spf1 ip4:<IPv4> ip6:<IPv6> -all``
-
-
-Contributing
-------------
-
-See `how to contribute <https://github.com/taradix/.github/blob/main/docs/CONTRIBUTING.md>`_.
