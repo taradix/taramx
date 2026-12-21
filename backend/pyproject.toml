@@ -49,7 +49,6 @@ source_modules = ["taramx"]
 forbidden_modules = ["taramx.testing"]
 
 [tool.ruff]
-target-version = "py313"
 line-length = 120
 fix = true
 
