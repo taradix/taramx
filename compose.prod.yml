@@ -1,5 +1,5 @@
-# Production overrides of compose.yml: the project, its bridge, IPv6, postfix's
-# fixed address, and gatus.
+# Production overrides of compose.yml: the project, its bridge, IPv6, the
+# ports it publishes on the host, postfix's fixed address, and gatus.
 name: taramx
 
 services:
@@ -14,6 +14,9 @@ services:
     restart: always
 
   postfix:
+    ports:
+      - '${SMTP_PORT:-25}:25'
+      - '${SUBMISSION_PORT:-587}:587'
     networks:
       default:
         ipv4_address: ${IPV4_NETWORK:-172.22.1}.253
