@@ -41,9 +41,17 @@ Copy ``.env.example`` to ``.env`` and fill in the values:
 
     cp .env.example .env
 
-Issue the first certificate through `taramux
-<https://github.com/taradix/taramux>`_, which owns port 80 on the host and
-forwards ``mx.taram.ca``'s challenge to certbot, so deploy taramux first:
+Issue the first certificate. On a new host, before taramux, which joins this
+project's network so it can't deploy first, publish port 80 while nothing
+else listens on it:
+
+.. code-block:: text
+
+    docker compose run --rm -p 80:80 certbot certbot certonly --standalone \
+        --non-interactive --agree-tos --deploy-hook /deploy-hook.sh -d mx.taram.ca
+
+Once `taramux <https://github.com/taradix/taramux>`_ runs, it owns port 80 and
+forwards ``mx.taram.ca``'s challenge to certbot instead:
 
 .. code-block:: text
 
