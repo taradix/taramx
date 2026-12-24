@@ -1,8 +1,5 @@
-# Production overrides of compose.yml: the project, its bridge, IPv6,
-# postfix's fixed address, and gatus. The server's .env enables them for
-# every docker compose command, make deploy included:
-#
-#   COMPOSE_FILE=compose.yml:compose.prod.yml
+# Production overrides of compose.yml: the project, its bridge, IPv6, postfix's
+# fixed address, and gatus.
 name: taramx
 
 services:
