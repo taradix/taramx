@@ -9,9 +9,11 @@ from pytest_xdocker.network import get_open_subnet
 
 
 @pytest.fixture(scope="session")
-def env_vars():
+def env_vars(compose_project_name):
     """Environment variables for the services."""
+    subnet = get_open_subnet(network=f"{compose_project_name}_default")
     return {
+        "COMPOSE_PROJECT_NAME": compose_project_name,
         "SERVER_HOSTNAME": "test.local",
         "CERT_SELF_SIGNED": "1",
         "CERT_RELOAD_INTERVAL": "1",
@@ -20,11 +22,8 @@ def env_vars():
         # Production's unbound config, forwarding to public resolvers, since
         # resolving from the root servers fails intermittently from CI.
         "UNBOUND_CONF": "unbound.test.conf",
-        # A subnet and host ports of their own, so the tests don't clash with
-        # other stacks.
-        "IPV4_NETWORK": str(get_open_subnet(network="taramx-dev_default").network_address).rsplit(".", 1)[0],
-        "SMTP_PORT": "12525",
-        "SUBMISSION_PORT": "12587",
+        # A subnet of their own, so the tests don't clash with other stacks.
+        "IPV4_NETWORK": str(subnet.network_address).rsplit(".", 1)[0],
     }
 
 
