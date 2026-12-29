@@ -8,13 +8,13 @@ from pytest_xdocker.docker import docker
 from pytest_xdocker.retry import retry
 
 
-def test_postfix_smtp(postfix_service, env_vars):
+def test_postfix_smtp(postfix_service, compose_env):
     """The postfix service should greet SMTP clients as SERVER_HOSTNAME."""
     with smtplib.SMTP(postfix_service.ip, 25, timeout=10) as smtp:
         code, message = smtp.ehlo()
 
     assert code == 250
-    assert message.startswith(env_vars["SERVER_HOSTNAME"].encode())
+    assert message.startswith(compose_env["SERVER_HOSTNAME"].encode())
 
 
 def test_postfix_submission_starttls(postfix_service):
