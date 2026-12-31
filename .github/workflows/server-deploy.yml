@@ -16,7 +16,7 @@ jobs:
   server-deploy:
     permissions:
       contents: read
-    uses: taradix/.github/.github/workflows/server-deploy.yml@5aa137b74ed1552306f4f341c76b385ef435f050 # v5
+    uses: taradix/.github/.github/workflows/server-deploy.yml@6f1b4cd8b33bbc492f09445a97911c357506ed48 # v5
     with:
       environment: morbo
       sha: ${{ inputs.sha }}
