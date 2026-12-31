@@ -9,11 +9,16 @@ on:
         description: Commit on main to deploy, the branch head when empty.
         type: string
 
+permissions: {}
+
 jobs:
   # Manual runs deploy the given commit on main, or the branch head. Roll back with git revert.
   server-deploy:
+    permissions:
+      contents: read
     uses: taradix/.github/.github/workflows/server-deploy.yml@5aa137b74ed1552306f4f341c76b385ef435f050 # v5
     with:
       environment: morbo
       sha: ${{ inputs.sha }}
-    secrets: inherit
+    # The called workflow reads the morbo environment's SSH secrets, which only inherit passes.
+    secrets: inherit # zizmor: ignore[secrets-inherit]
